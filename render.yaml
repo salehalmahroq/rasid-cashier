@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: rasid-cashier
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 app.py
+    envVars:
+      - key: RASID_DATA_DIR
+        value: /var/data
+    disk:
+      name: rasid-data
+      mountPath: /var/data
+      sizeGB: 1
